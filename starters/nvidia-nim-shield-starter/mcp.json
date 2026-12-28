@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "caelara-shield": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@caelaralabs/shield-mcp@1.6.3"
+      ],
+      "env": {
+        "CAELARA_KEY": "<set in your environment>"
+      }
+    },
+    "caelara-labs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@caelaralabs/mcp@1.3.4"
+      ],
+      "env": {
+        "CAELARA_KEY": "<set in your environment>"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "nvidia-nim-shield-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pre-execution security gate and offline-verifiable SHA-256 receipts for NVIDIA NIM and NeMo tool-calling agents. Powered by Caelara Labs.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

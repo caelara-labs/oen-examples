@@ -1,0 +1,17 @@
+{
+  "name": "presign-tx-safety-pass-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A read-only pre-signing check: Caelara Shield screens the token, transaction and destination, your spend rules run, and you get one signed clearance verdict before anything is signed.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^3.80.0"
+  }
+}

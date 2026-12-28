@@ -1,0 +1,12 @@
+{
+  "name": "caelara-shield-browser-extension",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Caelara Shield: pre-execution security by Caelara Labs. Manifest V3 extension for Chrome and Safari. Powered by Caelara Labs.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "package": "node package.mjs"
+  }
+}

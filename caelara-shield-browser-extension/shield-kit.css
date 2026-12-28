@@ -1,0 +1,71 @@
+/* Caelara Shield kit (extension copy), synced to the 1-Tap obsidian brushed-metal design: #06080C ground, brushed dark
+   titanium control, hairline borders, a muted sage for active, a soft crimson for blocked. Physical shadows, no neon, no glow.
+   The popup's dial lives in popup.css (the 1-Tap dial of app.caelaralabs.com); this kit holds the compact SHIELD ACTIVE chip and
+   its popover, the readout line, toast, card and drawer. */
+:root{--ck-bg:#06080C;--ck-s1:#0D1015;--ck-s2:#12161C;--ck-line:rgba(255,255,255,.08);--ck-line2:rgba(255,255,255,.14);--ck-tx:#F2F4F7;--ck-mu:#8A94A3;
+  --ck-ok:#7FC8A0;--ck-amber:#E0A64B;--ck-crimson:#E07070;--ck-ease:cubic-bezier(.22,1,.36,1)}
+.ck-power{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 4px}
+/* The compact indicator shown while Shield is on: a small sage LED, the words SHIELD ACTIVE, and a chevron to unfold. */
+.ck-chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px 0 11px;border-radius:999px;border:1px solid rgba(127,200,160,.32);
+  background:linear-gradient(180deg,#14181E,#0D1015);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 14px -8px rgba(0,0,0,.9);
+  color:var(--ck-ok);cursor:pointer;font:600 11px/1 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;letter-spacing:.2em;transition:border-color .2s var(--ck-ease)}
+.ck-chip:hover{border-color:rgba(127,200,160,.5)}
+.ck-chip:focus-visible{outline:1px solid var(--ck-tx);outline-offset:3px}
+.ck-led{width:6px;height:6px;border-radius:50%;background:var(--ck-ok);box-shadow:inset 0 -1px 1px rgba(0,0,0,.35)}
+.ck-chev{width:6px;height:6px;margin-left:2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.75;transition:transform .25s var(--ck-ease)}
+.ck-chip.is-open .ck-chev{transform:translateY(1px) rotate(-135deg)}
+@keyframes ck-amber{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -12px rgba(0,0,0,.85),0 0 0 0 rgba(224,166,75,0)}35%{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -12px rgba(0,0,0,.85),0 0 0 4px rgba(224,166,75,.5)}}
+@keyframes ck-crimson{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -12px rgba(0,0,0,.85),0 0 0 0 rgba(224,112,112,0)}35%{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -12px rgba(0,0,0,.85),0 0 0 4px rgba(224,112,112,.55)}}
+.ck-pulse-amber{animation:ck-amber 1.5s ease-out;border-color:var(--ck-amber)}
+.ck-pulse-crimson{animation:ck-crimson 1.5s ease-out;border-color:var(--ck-crimson)}
+.ck-readout{margin:0;min-height:1.4em;text-align:center;color:var(--ck-mu);font-size:11.5px;letter-spacing:.06em;max-width:640px;text-wrap:balance}
+.ck-readout.ok{color:var(--ck-ok)}.ck-readout.warn{color:var(--ck-amber)}.ck-readout.bad{color:var(--ck-crimson)}
+.ck-toast{position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(420px,calc(100vw - 32px));padding:10px 16px;border-radius:999px;background:rgba(13,16,21,.92);
+  border:1px solid var(--ck-line);color:var(--ck-tx);font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;backdrop-filter:blur(10px);transition:opacity .4s,transform .4s}
+.ck-toast.bad{border-color:rgba(224,112,112,.55)}.ck-toast.warn{border-color:rgba(224,166,75,.55)}
+.ck-toast.out{opacity:0;transform:translateY(6px)}
+.ck-card{margin-top:18px;padding:18px 20px;border-radius:16px;border:1px solid var(--ck-line);background:linear-gradient(180deg,rgba(18,22,28,.9),rgba(13,16,21,.9))}
+.ck-card.allow{border-color:rgba(127,200,160,.35)}.ck-card.warn{border-color:rgba(224,166,75,.45)}.ck-card.block{border-color:rgba(224,112,112,.5)}
+.ck-card-eyebrow{margin:0 0 6px;color:var(--ck-mu);font-size:11px;letter-spacing:.16em}
+.ck-card-verdict{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em;color:var(--ck-tx)}
+.ck-card-reasons{margin:6px 0 12px;color:var(--ck-mu);font-size:14px}
+.ck-card-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ck-pill{padding:7px 12px;border-radius:999px;border:1px solid var(--ck-line);background:var(--ck-s2);color:var(--ck-tx);font-size:12px;cursor:pointer}
+.ck-pill:focus-visible{outline:1px solid var(--ck-tx);outline-offset:2px}
+.ck-pill.share{border-color:rgba(127,200,160,.35)}
+.ck-verify{font-size:12px;color:var(--ck-mu)}.ck-verify.ok{color:var(--ck-ok)}.ck-verify.bad{color:var(--ck-crimson)}
+.ck-drawer{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--ck-line);background:var(--ck-s1)}
+.ck-drawer h4{margin:0 0 8px;font-size:13px;color:var(--ck-tx)}
+.ck-drawer dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0;font-size:12px}
+.ck-drawer dt{color:var(--ck-mu)}.ck-drawer dd{margin:0;color:var(--ck-tx);overflow-wrap:anywhere}
+.ck-card-brand{margin:12px 0 0;color:var(--ck-mu);font-size:12px}
+.ck-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.ck-tools label,.ck-tools button{font-size:12px}
+@media (max-width:520px){.ck-drawer dl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ck-chev,.ck-chip{transition:none}.ck-pulse-amber,.ck-pulse-crimson{animation:none}}
+/* The way out, inside the unfolded control: a labelled Turn Shield off button, what it means, and Manage or remove extension. */
+.ck-exit{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.ck-off{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ck-line2);background:linear-gradient(180deg,#14181E,#0D1015);color:var(--ck-tx);
+  font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;cursor:pointer;transition:border-color .2s var(--ck-ease)}
+.ck-off:hover{border-color:rgba(255,255,255,.24)}
+.ck-off-note{margin:0;font-size:11.5px;color:var(--ck-mu);text-align:center}
+.ck-manage{min-height:44px;padding:0 12px;border:0;background:none;color:var(--ck-mu);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ck-line2);cursor:pointer}
+.ck-manage:hover{color:var(--ck-tx)}
+.ck-off:focus-visible,.ck-manage:focus-visible{outline:1px solid var(--ck-tx);outline-offset:3px;border-radius:999px}
+/* Shield ON: only the compact SHIELD ACTIVE chip shows. Its controls open in a small popover anchored under it (no backdrop,
+   no full-screen sheet); Escape or a click outside closes it. Hide keeps Shield on and leaves a one-line row to show it again. */
+.ck-anchor{position:relative;display:flex;justify-content:center;width:100%}
+.ck-chip{min-height:44px}
+.ck-pop{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(300px,calc(100vw - 28px));
+  padding:14px;border-radius:16px;border:1px solid var(--ck-line2);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 2px,rgba(0,0,0,.06) 2px 3px),linear-gradient(180deg,#14171C 0%,#0E1014 55%,#0B0D10 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 44px -16px rgba(0,0,0,.95)}
+.ck-pop .ck-off,.ck-pop .ck-hide{width:100%}
+.ck-hide{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ck-line);background:transparent;color:var(--ck-mu);
+  font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;cursor:pointer;transition:border-color .2s var(--ck-ease),color .2s var(--ck-ease)}
+.ck-hide:hover{color:var(--ck-tx);border-color:var(--ck-line2)}
+.ck-hidden{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;color:var(--ck-mu);font-size:12px}
+.ck-show{min-height:44px;padding:0 10px;border:0;background:none;color:var(--ck-ok);font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(127,200,160,.4);cursor:pointer}
+.ck-hide:focus-visible,.ck-show:focus-visible{outline:1px solid var(--ck-tx);outline-offset:3px;border-radius:999px}

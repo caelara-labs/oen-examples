@@ -1,0 +1,4 @@
+CAELARA_API_KEY=ck_replace_with_your_key
+NEXT_PUBLIC_BRAND_NAME=Your Brand
+# Optional: an HTTPS webhook that receives human-approval requests (step 3)
+APPROVAL_WEBHOOK_URL=

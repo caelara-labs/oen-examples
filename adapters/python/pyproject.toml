@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-edge-network"
+version = "0.1.0"
+description = "Open Edge Network tools for Python agent frameworks (LangChain, CrewAI, AutoGen): live tool definitions, EGU sub-keys and capped per-call payment."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Open Edge Network", email = "ops@caelaralabs.com" }]
+dependencies = []
+keywords = ["open-edge-network", "agents", "tools", "langchain", "crewai", "autogen", "x402", "mcp"]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2"]
+crewai = ["crewai>=0.80", "pydantic>=2"]
+autogen = ["autogen-core>=0.4"]
+x402 = ["eth-account>=0.10"]
+
+[project.urls]
+Homepage = "https://open-edge-network.pages.dev"
+
+[tool.setuptools]
+packages = ["open_edge_network"]

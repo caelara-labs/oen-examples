@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Caelara Shield — 1-Tap Browser Protection",
+  "short_name": "Caelara Shield",
+  "version": "1.3.8",
+  "description": "One switch to screen risky links, phishing pages, and hidden prompt injections before they run. No browsing data collected.",
+  "author": "Caelara Labs",
+  "homepage_url": "https://caelaralabs.com",
+  "icons": {
+    "32": "icons/icon-32.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Caelara Shield",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icons/icon-32.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Open Caelara Shield"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "alarms",
+    "contextMenus",
+    "declarativeNetRequest",
+    "scripting",
+    "storage",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "trackers",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "engine.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

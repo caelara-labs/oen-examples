@@ -1,0 +1,48 @@
+{
+  "name": "@caelaralabs/langchain",
+  "version": "0.1.0",
+  "description": "Caelara Labs tools for LangChain.js agents: pre-execution screening, Open Edge Network route discovery and offline receipt verification. Zero custody.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/core.mjs"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3",
+    "zod": ">=3.22"
+  },
+  "peerDependenciesMeta": {
+    "@langchain/core": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "caelara",
+    "langchain",
+    "agents",
+    "tools",
+    "x402",
+    "prompt-injection",
+    "receipts"
+  ],
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "homepage": "https://caelaralabs.com",
+  "publishConfig": {
+    "access": "public"
+  }
+}

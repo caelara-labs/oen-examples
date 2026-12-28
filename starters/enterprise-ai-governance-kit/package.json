@@ -1,0 +1,17 @@
+{
+  "name": "enterprise-ai-governance-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference middleware for enterprise and public-sector AI governance: inbound screen, policy guard with a spend cap, human approval with a before and after diff, output redaction, and offline Ed25519 receipt verification.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^3.80.0"
+  }
+}

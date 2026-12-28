@@ -1,0 +1,13 @@
+name = "ai-gateway-shield"
+main = "src/index.mjs"
+compatibility_date = "2025-10-01"
+
+[vars]
+# Your account and gateway ids (dashboard: AI > AI Gateway). Not secrets.
+CF_ACCOUNT_ID = ""
+CF_GATEWAY_ID = ""
+ALLOWED_PROVIDERS = "workers-ai"
+SCREEN_OUTPUT = "false"
+
+# Secrets, set with wrangler secret put (never in this file):
+#   PROXY_TOKEN, CAELARA_KEY, UPSTREAM_AUTHORIZATION, CF_AIG_TOKEN (optional)

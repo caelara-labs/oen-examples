@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Governance Gateway</title>
+<meta name="description" content="Screen, govern, approve and redact every AI action before it runs, with an offline-verifiable receipt for each decision and no text retained.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><strong id="brand">AI Governance Gateway</strong></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Govern every AI action before it runs.</h1>
+    <p class="sub">Enter a prompt, the action it triggers and the model output. Four checks run in order: inbound screen, policy guard, human approval when needed, and output redaction.</p>
+    <form id="f" autocomplete="off"><noscript>This page needs JavaScript to run.</noscript></form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section id="out" hidden>
+    <div class="card">
+      <h2>Result</h2>
+      <div id="pills"></div>
+      <details><summary>Full response</summary><pre id="raw"></pre></details>
+      <p class="muted">Heuristic screening: a clean verdict is not a guarantee. Each step returns a receipt hash; nothing stores your text.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap muted foot">Data by <a href="https://caelaralabs.com" rel="noopener">Caelara Labs</a>. Heuristic checks: a clean result is not a guarantee. <a class="powered" href="https://caelaralabs.com/?utm_source=starter-kit&amp;utm_medium=footer&amp;utm_campaign=enterprise-ai-governance-kit" rel="noopener"><img src="https://benchmarks.caelaralabs.com/verify/powered-by.svg" alt="Powered by Caelara Labs" height="22"></a></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

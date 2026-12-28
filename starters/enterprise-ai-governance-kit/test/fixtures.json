@@ -1,0 +1,24 @@
+{
+ "note": "A real network-signed execution receipt (sandbox run of 1 + 1) and the public key set it verifies against. Public data only.",
+ "receipt": "eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCIsImtpZCI6Im9lbi1lNTA3YjBmNWFlZjM4MWI5In0.eyJpc3MiOiJodHRwczovL29wZW4tZWRnZS1uZXR3b3JrLnBhZ2VzLmRldiIsInN1YiI6ImRhZjVjZGQzYjFmZjQwY2QyY2MyYWY5NDU3Nzc3OWY0MGUyZmI1NjdkNWZkMDkyYjUzYmZjODkxYTE0N2QzNDQiLCJraW5kIjoiZXhlY3V0aW9uX3JlY2VpcHQiLCJydW50aW1lIjoianMiLCJjb2RlX3NoYTI1NiI6IjcyZmNlNTk0NDdhMDFmNDg4YjExNjlkMmQ3NDI2NzljZmUzMDZhODk3NzJkNjdmZWYwMThiY2ZlOTU0MzFmNjgiLCJpbnB1dF9zaGEyNTYiOiI3NDIzNGU5OGFmZTc0OThmYjVkYWYxZjM2YWMyZDc4YWNjMzM5NDY0Zjk1MDcwM2I4YzAxOTg5MmY5ODJiOTBiIiwicmVzdWx0X3NoYTI1NiI6ImQ0NzM1ZTNhMjY1ZTE2ZWVlMDNmNTk3MThiOWI1ZDAzMDE5YzA3ZDhiNmM1MWY5MGRhM2E2NjZlZWMxM2FiMzUiLCJleGl0X2NvZGUiOjAsImR1cmF0aW9uX21zIjowLCJyZWdpb24iOnsiY29sbyI6IkFUTCIsImNvdW50cnkiOiJVUyIsImNvbnRpbmVudCI6Ik5BIiwianVyaXNkaWN0aW9uIjoiVVMifSwicG9saWN5X3Byb2ZpbGUiOlsiemVyb19yZXRlbnRpb24iXSwiaWF0IjoxNzk1NzMzMjMwLCJqdGkiOiI5ODZmM2ZmMDM3YThmZDBiMTE2NGU3YTY5MzE0MjM0MiJ9.yy0c6KFHa2Aw98E-nTLnnwDD1qrtGPopnpMDUkkrqOZnNmwPVt4STH9JNnku8g99m09PzB4tnCUMPkWnKBoECw",
+ "jwks": {
+  "keys": [
+   {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "Y_nQjN3qiv_mfk0VLRpKvwVFMeVPkf2dY6AwQNqH9WU",
+    "kid": "oen-e507b0f5aef381b9",
+    "use": "sig",
+    "alg": "EdDSA"
+   },
+   {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "7vY4Sxc6UoHbHCF5MFCjoPEZLpgEOPT3ZJfYJGvrhKU",
+    "kid": "oen-c5aa10e32795c46f",
+    "use": "sig",
+    "alg": "EdDSA"
+   }
+  ]
+ }
+}

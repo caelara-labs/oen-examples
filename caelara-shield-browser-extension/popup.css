@@ -1,0 +1,124 @@
+/* Caelara Shield popup, synced to the 1-Tap design: obsidian #06080C ground, #0B0D10 plates, brushed dark titanium controls,
+   hairline borders, a muted sage for active and a soft crimson for blocked. No neon, no glow. Powered by Caelara Labs. */
+:root{--canvas:#06080C;--plate:#0B0D10;--card:#0D1015;--card2:#12161C;--hair:rgba(255,255,255,.08);--hair2:rgba(255,255,255,.14);--ink:#F2F4F7;--mute:#8A94A3;--plat:#DDE2E8;--ok:#7FC8A0;--warn:#E0A64B;--bad:#E07070;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+html{background:var(--canvas)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{position:relative;width:360px;margin:0;background:var(--canvas);color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Inter,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--hair);background:var(--plate)}
+/* Edge state: a 2px sage hairline along the top edge while Shield is on. */
+body::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background .3s var(--ease)}
+body.shield-on::before{background:var(--ok)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--ok);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand-txt{display:flex;flex-direction:column;gap:3px;line-height:1}
+.brand-co{font:600 9.5px/1 -apple-system,"SF Pro Display","Segoe UI",Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.brand-txt b{font:600 14.5px/1.05 -apple-system,"SF Pro Display","Segoe UI",Inter,sans-serif;letter-spacing:-.005em;color:var(--ink)}
+/* The top-bar status: STANDBY while off; the SHIELD ACTIVE chip (shield-kit.css) while on, its popover anchored to the right edge. */
+header.top .ck-anchor{width:auto;justify-content:flex-end;flex:none}
+header.top .ck-pop{left:auto;right:0;transform:none;width:min(300px,calc(100vw - 24px))}
+.ck-standby{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 11px;border-radius:999px;border:1px solid var(--hair2);
+  background:linear-gradient(180deg,#14181E,#0D1015);color:var(--mute);font:600 11px/1 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;letter-spacing:.2em}
+.ck-standby .ck-led{background:var(--mute);opacity:.7}
+/* ---- the 1-Tap dial, as on app.caelaralabs.com: brushed dark titanium, concentric grain, a recessed detent, a sage ring while on ---- */
+main .ck-power{gap:0;padding:18px 0 6px}
+.dial-stage{display:flex;justify-content:center;padding:6px 0 2px}
+.dial{position:relative;width:196px;aspect-ratio:1;border:0;padding:0;border-radius:50%;cursor:pointer;background:transparent;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.75)) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.dial:focus-visible{outline:1px solid var(--ink);outline-offset:8px}
+.rim,.detent,.cap{position:absolute;border-radius:50%}
+.rim{inset:0;
+  background:
+    radial-gradient(circle at 50% 50%,transparent 0 60%,rgba(0,0,0,.35) 60.5%,transparent 61.5%),
+    conic-gradient(from 210deg,#23272D,#4B5058 12%,#1C1F24 28%,#3A3E45 46%,#17191D 62%,#474C54 80%,#23272D),
+    radial-gradient(circle at 50% 30%,#3A3E45,#16181C);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -2px 4px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.rim::after,.cap::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:.9;
+  background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.08) 2px 3px)}
+.detent{inset:9%;box-shadow:inset 0 3px 6px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.08);transition:box-shadow .3s ease}
+.cap{inset:12%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(130% 100% at 50% 10%,#4A4F57 0%,#30343A 34%,#1F2227 70%,#17191D 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -8px 16px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.04),0 8px 14px rgba(0,0,0,.6);transition:transform .14s ease,box-shadow .2s ease}
+.cap::before{content:"";position:absolute;top:9%;left:50%;width:3px;height:10%;margin-left:-1.5px;border-radius:2px;background:var(--mute);opacity:.6;transition:background .3s ease,opacity .3s ease}
+.lbl{position:relative;z-index:1;font:600 21px/1 -apple-system,"SF Pro Display","Segoe UI",Inter,sans-serif;letter-spacing:.3em;padding-left:.3em;color:var(--mute);text-shadow:0 -1px 0 rgba(0,0,0,.6);transition:color .3s ease}
+body.on .detent{box-shadow:inset 0 0 0 3px var(--ok),inset 0 3px 6px rgba(0,0,0,.7)}
+body.on .cap::before{background:var(--ok);opacity:1}
+body.on .lbl{color:var(--ink)}
+.dial:active .cap,.dial.press .cap{transform:translateY(1px) scale(.985);box-shadow:inset 0 3px 8px rgba(0,0,0,.65),0 2px 4px rgba(0,0,0,.6)}
+.dial.press{animation:spring .38s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes spring{0%{transform:scale(1)}35%{transform:scale(.97)}75%{transform:scale(1.01)}100%{transform:scale(1)}}
+.dial-status{margin:18px 0 0;text-align:center;font:600 12px/1 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;letter-spacing:.3em;padding-left:.3em;color:var(--mute)}
+body.on .dial-status{color:var(--ok)}
+.dial-word{margin:8px 0 0;text-align:center;font:500 14px/1.4 -apple-system,"SF Pro Text","Segoe UI",Inter,sans-serif;color:var(--mute)}
+body.on .dial-word{color:var(--ink)}
+.pills{list-style:none;padding:0;margin:16px 0 0;display:flex;justify-content:center;gap:7px}
+.pills li{display:inline-flex;align-items:center;gap:5px;padding:7px 10px 7px 8px;border-radius:999px;border:1px solid var(--hair2);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 2px,rgba(0,0,0,.06) 2px 3px),linear-gradient(180deg,#14171C 0%,#0E1014 55%,#0B0D10 100%);
+  font:600 11.5px/1 -apple-system,"SF Pro Text","Segoe UI",Inter,sans-serif;color:var(--ink);white-space:nowrap}
+.pills svg{width:14px;height:14px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.on .pills svg{stroke:var(--ok)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;border-radius:12px;border:1px solid var(--hair2);cursor:pointer;font:600 14.5px/1 -apple-system,"SF Pro Text","Segoe UI",Inter,sans-serif;transition:transform .12s ease,box-shadow .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--canvas);border-color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 24px -12px rgba(0,0,0,.9)}
+.btn.big{min-height:48px;margin-top:16px}
+.btn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.ck-power .ck-readout{margin-top:12px}
+.pill{margin-left:auto;flex:none;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--hair);color:var(--plat);text-decoration:none;background:var(--card)}
+.pill:hover{border-color:var(--hair2)}.pill:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.pill.low{color:var(--warn);border-color:rgba(224,166,75,.35)}.pill.out{color:var(--bad);border-color:rgba(224,112,112,.4)}
+main{padding:12px 14px 6px}
+.ctx{margin:0 0 8px;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+textarea,input[type=search],input[type=password]{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--hair);border-radius:10px;padding:10px 11px;font:inherit;outline:none;transition:border-color .2s var(--ease)}
+textarea{resize:vertical;min-height:84px;font-weight:400;font:400 12.5px/1.5 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color:#D9DEE4}
+textarea:focus,input:focus{border-color:rgba(242,244,247,.3)}
+/* The 1-tap control: anodized, top-lit, with a hairline ring that carries the state. */
+.stage{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+.shield{--ring:rgba(221,226,232,.45);position:relative;width:118px;height:118px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
+.shield .face{position:absolute;inset:9px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:radial-gradient(130% 100% at 50% 10%,#4A4F57 0%,#30343A 34%,#1F2227 70%,#17191D 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04),0 12px 26px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.45);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease)}
+.shield .face::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.035) 0 1px,transparent 1px 2px,rgba(0,0,0,.08) 2px 3px);pointer-events:none}
+.shield .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ring);box-shadow:0 0 0 1px rgba(0,0,0,.6) inset;transition:border-color .5s var(--ease)}
+.shield .pulse{position:absolute;inset:0;border-radius:50%;border:1px solid var(--ring);opacity:0}
+.shield .glyph{width:26px;height:26px;fill:none;stroke:var(--plat);stroke-width:1.6;stroke-linejoin:round;transition:stroke .5s var(--ease)}
+.shield .cap{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#C9D0D8}
+.shield:hover .face{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -10px 18px rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.6),0 3px 6px rgba(0,0,0,.45)}
+.shield:active .face,.shield.pressed .face{transform:translateY(1.5px) scale(.975);box-shadow:inset 0 2px 6px rgba(0,0,0,.55),inset 0 -4px 10px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.5)}
+.shield:focus-visible{outline:1px solid var(--ink);outline-offset:4px;border-radius:50%}
+.shield[data-state=screening] .pulse{animation:pulse 1.6s var(--ease) infinite}
+.shield[data-state=allow]{--ring:var(--ok)}.shield[data-state=review]{--ring:var(--warn)}.shield[data-state=block]{--ring:var(--bad)}
+.shield[data-state=allow] .glyph{stroke:var(--ok)}.shield[data-state=review] .glyph{stroke:var(--warn)}.shield[data-state=block] .glyph{stroke:var(--bad)}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.32);opacity:0}}
+.status{margin:12px 0 0;font-size:12.5px;color:var(--mute);text-align:center;min-height:19px}
+.status b{font-weight:600}.status .s-allow{color:var(--ok)}.status .s-review{color:var(--warn)}.status .s-block{color:var(--bad)}
+.result{margin:12px 0 4px;background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:12px}
+.findings{list-style:none;margin:0 0 10px;padding:0}.findings li{font-size:12px;color:#C9CFD6;padding:2px 0 2px 14px;position:relative}
+.findings li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--mute)}
+.clean-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.clean{margin:0;max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:400 12px/1.55 ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;color:#E7EBEF;background:var(--canvas);border:1px solid var(--hair);border-radius:8px;padding:9px 10px}
+.receipt{margin:8px 0 0;font:11px/1.4 ui-monospace,Consolas,monospace;color:var(--mute)}
+.chip{background:linear-gradient(180deg,#14181E,#0D1015);color:var(--plat);border:1px solid var(--hair2);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1;cursor:pointer;transition:background .2s var(--ease),transform .2s var(--ease)}
+.chip:hover{border-color:rgba(255,255,255,.22)}.chip:active{transform:translateY(1px)}.chip:focus-visible{outline:1px solid var(--ink);outline-offset:2px}.chip.done{color:var(--ok);border-color:rgba(127,200,160,.4)}
+.drawer{border-top:1px solid var(--hair);margin-top:10px;padding-top:2px}
+.drawer summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:600;display:flex;align-items:center;gap:6px;border-radius:6px}.drawer summary:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.drawer summary::-webkit-details-marker{display:none}.drawer summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid var(--mute);border-bottom:1.5px solid var(--mute);transform:rotate(-45deg);transition:transform .25s var(--ease)}
+.drawer[open] summary::after{transform:rotate(45deg)}.count{color:var(--mute);font-weight:500}
+.vault{list-style:none;margin:8px 0;padding:0;max-height:210px;overflow:auto}
+.vault li{padding:9px 0;border-bottom:1px solid var(--hair)}
+.vault .top{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mute)}
+.dot{width:7px;height:7px;border-radius:50%}.dot.allow{background:var(--ok)}.dot.review{background:var(--warn)}.dot.block{background:var(--bad)}
+.vault .txt{margin:4px 0;font-size:12px;color:#D9DEE4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.seal{display:inline-flex;align-items:center;gap:5px;font:10.5px/1 ui-monospace,Consolas,monospace;color:var(--mute);border:1px solid var(--hair);border-radius:999px;padding:3px 8px}
+.seal.ok{color:var(--ok);border-color:rgba(127,200,160,.3)}.seal.bad{color:var(--bad);border-color:rgba(224,112,112,.35)}
+.del{margin-left:auto;background:none;border:0;color:var(--mute);cursor:pointer;font-size:11px}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}.row input{flex:1}
+.switch{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
+.note{font-size:11px;color:var(--mute);margin:8px 0}a{color:var(--plat)}
+footer{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:11px;color:var(--mute);border-top:1px solid var(--hair);background:var(--plate)}
+footer .powered{font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}footer .powered:hover{text-decoration:underline}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.plat{list-style:none;margin:0 0 6px;padding:0}.plat li{display:flex;flex-direction:column;gap:2px;padding:7px 0;border-bottom:1px solid var(--hair);font-size:12px}
+.plat li:last-child{border-bottom:0}.plat b{font-weight:600;color:var(--ink)}.plat span,.plat a{color:var(--mute)}.plat a{color:var(--plat)}
+.plat code{font:11.5px/1.4 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--plat);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

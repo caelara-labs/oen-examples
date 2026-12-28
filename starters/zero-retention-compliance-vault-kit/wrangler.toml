@@ -1,0 +1,17 @@
+name = "compliance-vault"
+pages_build_output_dir = "public"
+compatibility_date = "2024-10-22"
+
+[vars]
+# Shown in the header and page title. Change it to your own brand.
+NEXT_PUBLIC_BRAND_NAME = "Compliance Vault"
+# Leave unset unless you put your own authentication in front of the API (see the README):
+# ALLOW_DIRECT_CALLS = "true"
+
+# Optional: keep the digest-only vault records in Workers KV (key = oen-receipt/1 Merkle root).
+# [[kv_namespaces]]
+# binding = "VAULT_LOG"
+# id = "<your KV namespace id>"
+# and in [vars]: VAULT_RETENTION_DAYS = "30"
+
+# Secret, set with:  npx wrangler pages secret put CAELARA_API_KEY --project-name compliance-vault

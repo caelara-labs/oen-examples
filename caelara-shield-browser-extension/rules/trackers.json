@@ -1,0 +1,49 @@
+[
+ {
+  "id": 1,
+  "priority": 1,
+  "action": {
+   "type": "redirect",
+   "redirect": {
+    "transform": {
+     "queryTransform": {
+      "removeParams": [
+       "utm_source",
+       "utm_medium",
+       "utm_campaign",
+       "utm_term",
+       "utm_content",
+       "utm_id",
+       "fbclid",
+       "gclid",
+       "dclid",
+       "gbraid",
+       "wbraid",
+       "msclkid",
+       "mc_eid",
+       "mc_cid",
+       "igshid",
+       "yclid",
+       "twclid",
+       "ttclid",
+       "_hsenc",
+       "_hsmi",
+       "mkt_tok",
+       "oly_enc_id",
+       "oly_anon_id",
+       "vero_id",
+       "s_cid"
+      ]
+     }
+    }
+   }
+  },
+  "condition": {
+   "resourceTypes": [
+    "main_frame",
+    "sub_frame"
+   ],
+   "regexFilter": "[?&](utm_source|utm_medium|utm_campaign|utm_term|utm_content|utm_id|fbclid|gclid|dclid|gbraid|wbraid|msclkid|mc_eid|mc_cid|igshid|yclid|twclid|ttclid|_hsenc|_hsmi|mkt_tok|oly_enc_id|oly_anon_id|vero_id|s_cid)="
+  }
+ }
+]

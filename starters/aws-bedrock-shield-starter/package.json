@@ -1,0 +1,19 @@
+{
+  "name": "aws-bedrock-shield-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pre-execution guardrail and hash-only compliance receipts for Amazon Bedrock Converse tool use and Bedrock Agents action groups. Powered by Caelara Labs.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

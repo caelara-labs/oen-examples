@@ -1,0 +1,24 @@
+{
+  "name": "cloudflare-ai-gateway-shield-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Edge pre-execution policy, SSRF and secret-leak screening in a Cloudflare Worker in front of AI Gateway, with receipt headers. Powered by Caelara Labs.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

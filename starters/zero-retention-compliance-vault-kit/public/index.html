@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliance Vault</title>
+<meta name="description" content="Check every outbound model answer with Caelara Shield before it leaves, return a redacted copy, and keep oen-receipt/1 digests instead of the text.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><strong id="brand">Compliance Vault</strong></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Check every model answer before it leaves.</h1>
+    <p class="sub">Paste an answer and get a verdict, a redacted copy and a digest-only record you can keep for audits. The text itself is never stored.</p>
+    <form id="f" autocomplete="off"><noscript>This page needs JavaScript to run.</noscript></form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+  <section id="out" hidden>
+    <div class="card">
+      <h2>Result</h2>
+      <div id="pills"></div>
+      <details><summary>Full response</summary><pre id="raw"></pre></details>
+      <p class="muted">Heuristic screening: a clean verdict is not proof that an answer is safe. The vault record holds SHA-256 digests only.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap muted foot">Data by <a href="https://caelaralabs.com" rel="noopener">Caelara Labs</a>. Heuristic checks: a clean result is not a guarantee. <a class="powered" href="https://caelaralabs.com/?utm_source=starter-kit&amp;utm_medium=footer&amp;utm_campaign=zero-retention-compliance-vault-kit" rel="noopener"><img src="https://benchmarks.caelaralabs.com/verify/powered-by.svg" alt="Powered by Caelara Labs" height="22"></a></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

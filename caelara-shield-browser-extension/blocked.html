@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Intercepted by Caelara Shield</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="blocked.css"></head>
+<body class="blocked">
+<main>
+  <p class="eyebrow">CAELARA SHIELD · POWERED BY CAELARA LABS</p>
+  <h1>Intercepted before it loaded.</h1>
+  <p id="why" class="why"></p>
+  <p class="addr mono" id="addr"></p>
+  <div class="row"><button id="back" class="chip" type="button">Go back</button><button id="proceed" class="chip ghost" type="button">Open it anyway</button></div>
+  <p class="note">Heuristic screening: an interception is a warning, not proof. Open it anyway only if you trust where the link came from.</p>
+  <section class="exit" aria-labelledby="exit-h">
+    <h2 id="exit-h">Need Shield off?</h2>
+    <div class="row"><button id="pause" class="chip" type="button">Pause Shield</button></div>
+    <p class="note">Links and pages are not screened while Shield is off. Turn it back on from the Caelara Shield button in the toolbar.</p>
+    <p id="pause-msg" class="done-msg" role="status" aria-live="polite"></p>
+    <h2>Manage or remove extension</h2>
+    <div class="row"><button id="manage" class="chip ghost" type="button">Manage extension</button><button id="remove" class="chip ghost" type="button">Remove extension</button></div>
+    <p class="note">Remove asks your browser first, and it shows its own confirmation before anything is removed.</p>
+  </section>
+</main>
+<script src="lib/sound.js"></script><script src="lib/manage.js"></script><script src="blocked.js"></script>
+</body></html>

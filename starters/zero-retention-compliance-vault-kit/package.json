@@ -1,0 +1,17 @@
+{
+  "name": "zero-retention-compliance-vault-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Check every outbound model answer with Caelara Shield before it leaves, return a redacted copy, and keep oen-receipt/1 digests instead of the text.",
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "wrangler": "^3.80.0"
+  }
+}

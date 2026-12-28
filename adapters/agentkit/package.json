@@ -1,0 +1,53 @@
+{
+  "name": "@caelaralabs/agentkit",
+  "version": "0.2.0",
+  "description": "Caelara Labs actions for Coinbase AgentKit agents: pre-execution screening, disposable-email and token-safety checks, and offline receipt verification. Zero custody.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./core": "./src/core.mjs",
+    "./pay": "./src/pay.mjs"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@coinbase/agentkit": ">=0.6",
+    "zod": ">=3.22"
+  },
+  "peerDependenciesMeta": {
+    "@coinbase/agentkit": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "caelara",
+    "agentkit",
+    "agents",
+    "actions",
+    "x402",
+    "prompt-injection",
+    "receipts"
+  ],
+  "author": "Caelara Labs <ops@caelaralabs.com>",
+  "license": "MIT",
+  "homepage": "https://caelaralabs.com",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.34.0",
+    "@x402/fetch": "^2.34.0"
+  }
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Caelara Shield</title><link rel="stylesheet" href="popup.css"><link rel="stylesheet" href="shield-kit.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2.6 4.6 5.4v5.9c0 4.6 3.1 8.5 7.4 9.9 4.3-1.4 7.4-5.3 7.4-9.9V5.4L12 2.6Z"/><path d="m8.6 12 2.3 2.3 4.5-4.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M12 2.6 4.6 5.4v5.9c0 4.6 3.1 8.5 7.4 9.9 4.3-1.4 7.4-5.3 7.4-9.9V5.4L12 2.6Z"/><path d="m9.4 9.4 5.2 5.2m0-5.2-5.2 5.2"/></symbol>
+</svg>
+<header class="top">
+  <span class="brand"><svg class="brand-ico" aria-hidden="true"><use href="#i-check"/></svg><span class="brand-txt"><span class="brand-co">Caelara Labs</span><b>Caelara Shield</b></span></span>
+  <div class="ck-anchor">
+    <span class="ck-standby" id="ck-standby"><span class="ck-led" aria-hidden="true"></span>STANDBY</span>
+    <button type="button" class="ck-chip" id="ck-chip" aria-controls="ck-pop" aria-expanded="false" aria-haspopup="dialog" hidden><span class="ck-led" aria-hidden="true"></span><span>SHIELD ACTIVE</span><span class="ck-chev" aria-hidden="true"></span><span class="sr">, Shield controls</span></button>
+    <div class="ck-pop" id="ck-pop" role="dialog" aria-label="Shield controls" hidden>
+      <div class="ck-exit" id="ck-exit">
+        <button type="button" class="ck-off" id="ck-off">Turn Shield off</button>
+        <p class="ck-off-note" id="ck-off-note">Links and pages are not screened while Shield is off.</p>
+        <button type="button" class="ck-hide" id="ck-hide">Hide</button>
+        <p class="ck-off-note">Shield stays on. The toolbar badge shows ON.</p>
+        <button type="button" class="ck-manage" id="ck-manage">Manage or remove extension</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="ck-power" id="power" aria-label="Shield power">
+    <div class="ck-hidden" id="ck-hidden" hidden><span>Shield is on · browser bar only</span><button type="button" class="ck-show" id="ck-show">Show pill</button></div>
+    <div class="dial-stage" id="stage">
+      <button type="button" class="dial" role="switch" aria-checked="false" id="ck-switch" aria-describedby="ck-status" aria-label="Caelara Shield">
+        <span class="rim" aria-hidden="true"></span>
+        <span class="detent" aria-hidden="true"></span>
+        <span class="cap"><span class="lbl" id="ck-label">OFF</span></span>
+      </button>
+    </div>
+    <p class="dial-status" id="ck-status">STANDBY</p>
+    <p class="dial-word" id="ck-word">Paused</p>
+    <p class="sr" id="ck-live" aria-live="polite"></p>
+    <ul class="pills" aria-label="What Caelara Shield blocks">
+      <li><svg aria-hidden="true"><use href="#i-x"/></svg>Scam Links</li>
+      <li><svg aria-hidden="true"><use href="#i-x"/></svg>Fake Sites</li>
+      <li><svg aria-hidden="true"><use href="#i-x"/></svg>Phishing</li>
+    </ul>
+    <button type="button" class="btn primary big" id="ck-protect">Protect This Device</button>
+    <p class="ck-readout mono" id="ck-readout" role="status" aria-live="polite">Silent on safe pages. Shield speaks only when it intercepts something.</p>
+  </section>
+  <details class="drawer" id="manual"><summary>Check text by hand</summary>
+  <p class="ctx" id="ctx"></p>
+  <label for="note" class="sr">Text to screen</label>
+  <textarea id="note" rows="5" placeholder="Select text on the page, or paste an email, a link or a note."></textarea>
+
+  <div class="stage">
+    <button id="screen" class="shield" type="button" data-state="idle" aria-describedby="status">
+      <span class="ring" aria-hidden="true"></span><span class="pulse" aria-hidden="true"></span>
+      <span class="face"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 4.6 5.4v6.1c0 4.6 3.1 8.5 7.4 9.9 4.3-1.4 7.4-5.3 7.4-9.9V5.4L12 2.6Z"/></svg><span class="cap">Screen</span></span>
+    </button>
+    <p id="status" class="status" aria-live="polite">One tap screens the text and saves a clean copy.</p>
+  </div>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <ul id="findings" class="findings"></ul>
+    <div class="clean-head"><span>Clean text</span><button id="copy" class="chip" type="button">Copy Clean Text</button></div>
+    <pre id="clean" class="clean"></pre>
+    <p id="receipt" class="receipt" hidden></p>
+  </section>
+  </details>
+
+  <details class="drawer" id="notes"><summary>Saved Notes <span id="count" class="count"></span></summary>
+    <input id="q" type="search" placeholder="Search saved notes" aria-label="Search saved notes">
+    <ul id="vault" class="vault"></ul>
+    <div class="row"><button id="md" class="chip" type="button">Export Markdown</button><button id="json" class="chip" type="button">Export JSON</button></div>
+  </details>
+
+  <details class="drawer" id="advanced"><summary>Developer &amp; Advanced Tools</summary>
+    <label class="switch"><input type="checkbox" id="live"> <span>Live check with my Caelara key</span></label>
+    <p class="note">Live check also runs the hosted Shield engine and returns a SHA-256 audit receipt. Get a key at <a href="https://caelaralabs.com/pass/?src=shield&amp;placement=extension" target="_blank" rel="noopener">caelaralabs.com/pass</a>: a free trial key (3 live calls, no card) or a prepaid EGU pack from $1. Copy the key, paste it below and press Save key.</p>
+    <div class="row"><input id="key" type="password" autocomplete="off" placeholder="ck_pass_..., ck_trial_... or ck_edge_..." aria-label="Caelara key"><button id="savekey" class="chip" type="button">Save key</button></div>
+  </details>
+
+  <details class="drawer" id="platforms"><summary>Caelara Shield on your other devices</summary>
+    <ul class="plat">
+      <li><b>1-Tap web app</b><a href="https://app.caelaralabs.com" target="_blank" rel="noopener">app.caelaralabs.com</a></li>
+      <li><b>Telegram</b><a href="https://t.me/CaelaraLabsBot" target="_blank" rel="noopener">@CaelaraLabsBot</a></li>
+      <li><b>Android</b><span>Open the web app in Chrome and install it</span></li>
+      <li><b>IDE &amp; agents</b><code>npx -y @caelaralabs/shield-mcp init</code></li>
+    </ul>
+  </details>
+
+  <p class="note">Checks run on this device; nothing is sent anywhere unless Live check is on. Heuristic screening — will miss attacks: a clean result is not proof that something is safe.</p>
+</main>
+<footer><a class="powered" href="https://caelaralabs.com" target="_blank" rel="noopener">Powered by Caelara Labs</a><a id="pill" class="pill" href="https://caelaralabs.com/pass/?src=shield" target="_blank" rel="noopener"></a></footer>
+<script src="engine.js"></script><script src="lib/meter.js"></script><script src="lib/vault.js"></script><script src="lib/live.js"></script><script src="popup.js"></script><script src="lib/sound.js"></script><script src="lib/manage.js"></script><script src="popup-switch.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caelara-crewai"
+version = "0.1.0"
+description = "Caelara Labs tools for CrewAI agents: pre-execution screening, Open Edge Network route discovery and offline receipt verification. Zero custody."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Caelara Labs", email = "ops@caelaralabs.com" }]
+dependencies = ["cryptography>=42", "pydantic>=2"]
+optional-dependencies = { crewai = ["crewai>=0.80"] }
+keywords = ["caelara", "crewai", "agents", "tools", "x402", "prompt-injection", "receipts"]
+
+[project.urls]
+Homepage = "https://caelaralabs.com"
+
+[tool.setuptools]
+packages = ["caelara_crewai"]
