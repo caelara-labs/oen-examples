@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: 22
       - run: |
-          for d in starters/*/ caelara-shield-browser-extension/ adapters/langchain/ adapters/agentkit/; do
+          for d in starters/*/ caelara-shield-browser-extension/ adapters/langchain/ adapters/agentkit/ packages/web/; do
             echo "== $d"
             (cd "$d" && if [ -f package-lock.json ]; then npm ci; fi && node --test test/*.test.mjs) || exit 1
           done

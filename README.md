@@ -1,9 +1,25 @@
 # Open Edge Network examples
 
-Working code you can copy: starter kits, a browser extension and framework adapters for Open Edge Network and Caelara Shield.
+Installable game engine packages and working code you can copy: starter kits, a browser extension and framework adapters for Open Edge Network and Caelara Shield.
 Each folder stands alone, with its own README and tests.
 
 Caelara Labs is the company. Open Edge Network (OEN) is the non-custodial Universal Trust Infrastructure created by Caelara Labs.
+
+## Game engine packages
+
+Sign match results, verify receipts and resolve `.oen` handles from your engine. Only the SHA-256 of a match record is sent:
+0 bytes of player data are retained.
+
+| Engine | Install |
+|---|---|
+| [Unity](packages/unity) | Package Manager → **Add package from git URL**: `https://github.com/caelara-labs/oen-examples.git?path=/packages/unity` |
+| [Godot 4](packages/godot) | `npx degit caelara-labs/oen-examples/packages/godot/addons/oen_sdk addons/oen_sdk`, then enable the plugin |
+| [Unreal Engine 5](packages/unreal) | `npx degit caelara-labs/oen-examples/packages/unreal/OenSDK Plugins/OenSDK`, then reopen the project |
+| [Web: Phaser, Three.js, Construct 3](packages/web) | `import { OenClient } from 'https://cdn.jsdelivr.net/gh/caelara-labs/oen-examples@main/packages/web/index.mjs'` |
+
+Verifying a receipt and resolving a handle are free. Your first 3 live calls cost `$0`; after that, pay as you go from `$1` =
+`5,000 EGU`, one time, or by `x402` in USDC on Base. With a public builder ID, sent as `X-Builder-Id`, an enabled builder
+account is credited a 10% EGU rebate on paid calls made with other accounts' keys.
 
 ## Starter kits
 
@@ -44,6 +60,7 @@ They are offline and need no key.
 ```bash
 cd starters/prompt-firewall-proxy-kit && npm test        # any kit, the extension or the LangChain adapter
 cd adapters/agentkit && npm ci && npm test
+cd packages/web && npm test
 cd adapters/python && python -m unittest discover -s tests
 cd adapters/crewai && pip install cryptography pydantic && python -m unittest discover -s tests
 ```

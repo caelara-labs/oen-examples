@@ -1,0 +1,12 @@
+{
+  "name": "com.caelaralabs.oen",
+  "version": "1.0.0",
+  "displayName": "Open Edge Network SDK",
+  "description": "Sign match results, verify receipts and resolve .oen handles from the Inspector. Only a SHA-256 of a match record leaves the game, never player data.",
+  "unity": "2021.3",
+  "keywords": ["multiplayer", "anti-cheat", "receipts", "leaderboard", "open-edge-network"],
+  "author": { "name": "Caelara Labs", "email": "ops@caelaralabs.com", "url": "https://caelaralabs.com" },
+  "license": "MIT",
+  "documentationUrl": "https://github.com/caelara-labs/oen-examples/tree/main/packages/unity",
+  "dependencies": { "com.unity.modules.unitywebrequest": "1.0.0", "com.unity.modules.jsonserialize": "1.0.0", "com.unity.modules.imgui": "1.0.0" }
+}

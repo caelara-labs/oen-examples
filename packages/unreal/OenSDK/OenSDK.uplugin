@@ -1,0 +1,15 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Open Edge Network SDK",
+  "Description": "Blueprint nodes that sign match results, verify receipts and resolve .oen handles.",
+  "Category": "Networking",
+  "CreatedBy": "Caelara Labs",
+  "CreatedByURL": "https://caelaralabs.com",
+  "DocsURL": "https://github.com/caelara-labs/oen-examples/tree/main/packages/unreal",
+  "SupportURL": "mailto:ops@caelaralabs.com",
+  "CanContainContent": false,
+  "Installed": false,
+  "Modules": [{ "Name": "OenSDK", "Type": "Runtime", "LoadingPhase": "Default" }]
+}

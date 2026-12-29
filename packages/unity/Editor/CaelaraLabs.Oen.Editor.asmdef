@@ -1,0 +1,1 @@
+{ "name": "CaelaraLabs.Oen.Editor", "rootNamespace": "CaelaraLabs.Oen.Editor", "references": ["CaelaraLabs.Oen"], "includePlatforms": ["Editor"], "excludePlatforms": [], "autoReferenced": false }
