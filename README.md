@@ -1,5 +1,7 @@
 # Open Edge Network examples
 
+[![OEN Verified](https://github.com/caelara-labs/oen-examples/actions/workflows/oen-trust-audit.yml/badge.svg)](https://caelaralabs.com/audit/)
+
 Installable game engine packages and working code you can copy: starter kits, a browser extension and framework adapters for Open Edge Network and Caelara Shield.
 Each folder stands alone, with its own README and tests.
 
